@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beshoy — Portfolio</title>
+  <meta name="description" content="Beshoy — Back-End Developer (.NET Core MVC). Portfolio." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+  <style>
+    :root{
+      --bg:#0b1020; --card:#0f1724; --muted:#9aa4b2; --accent:#ff8a00;
+      --glass: rgba(255,255,255,0.03); --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:
+      radial-gradient(800px 400px at 10% 10%, rgba(255,138,0,0.04),transparent 10%),
+      var(--bg);color:#e6eef8;line-height:1.4;scroll-behavior:smooth}
+    a{color:inherit}
+
+    /* header */
+    header{position:sticky;top:0;z-index:90;background:rgba(8,12,20,0.6);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffb07a);display:flex;align-items:center;justify-content:center;color:#071024;font-weight:800;box-shadow:0 8px 20px rgba(255,138,0,0.08)}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:600}
+    nav a:hover{color:#fff;background:rgba(255,255,255,0.02)}
+
+    .container{max-width:1100px;margin:32px auto;padding:0 20px}
+
+    /* cover */
+    .cover{display:grid;grid-template-columns:320px 1fr;gap:80px;align-items:center;padding:28px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);box-shadow:0 12px 40px rgba(2,6,23,0.6)}
+    .photo{width:320px;height:400px;border-radius:16px;overflow:hidden;border:4px solid rgba(255,138,0,0.12);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#071024,#0b1320)}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero h1{font-size:34px;margin:0}
+    .hero h1 span{color:var(--accent)}
+    .headline{margin-top:10px;color:var(--muted);font-weight:600}
+    .meta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+    .pill{background:var(--glass);padding:8px 12px;border-radius:999px;font-weight:600;color:#f7efe6}
+
+    /* sections */
+    section{margin-top:26px;padding:28px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);opacity:0;transform:translateY(20px);transition:all .7s ease}
+    section.show{opacity:1;transform:none}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .section-title h2{color:var(--accent);margin:0;font-size:20px}
+    .muted{color:var(--muted)}
+
+    /* about */
+    .about-grid{display:grid;grid-template-columns:1fr 260px;gap:20px}
+    .card{background:var(--card);padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* education */
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .edu{padding:12px;border-left:4px solid rgba(255,138,0,0.16);background:linear-gradient(90deg, rgba(255,255,255,0.01),transparent);border-radius:8px}
+
+    /* skills */
+    .skills{display:flex;flex-wrap:wrap;gap:12px}
+    .skill{min-width:140px;flex:1 1 160px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+    .skill .label{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;margin-bottom:8px}
+    .bar{height:10px;background:rgba(255,255,255,0.05);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffc07a);width:0%;transition:width .9s ease}
+
+    /* projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+    .project{padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:10px;transition:transform .28s ease}
+    .project:hover{transform:translateY(-6px)}
+    .project img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .tools{display:flex;gap:8px;flex-wrap:wrap}
+    .tool{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:8px;font-size:13px;color:var(--muted)}
+    .links{display:flex;gap:8px;margin-top:auto}
+    .btn{padding:8px 14px;border-radius:8px;background:var(--accent);color:#071024;font-weight:700;text-decoration:none}
+
+    /* achievements */
+    .badges{display:flex;gap:12px;flex-wrap:wrap}
+    .badge{background:linear-gradient(90deg,var(--accent),#ffb36b);padding:10px 14px;border-radius:10px;color:#071024;font-weight:800}
+
+    footer{max-width:1100px;margin:36px auto 80px;padding:12px 20px;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .cover{grid-template-columns:1fr; padding:20px}
+      .about-grid{grid-template-columns:1fr}
+      .photo{width:240px;height:240px;margin:0 auto}
+    }
+   /* Mobile hamburger icon */
+.hamburger {
+  display: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  /* Show the hamburger menu icon */
+  .hamburger {
+    display: block;
+  }
+
+  /* Hide the navigation links by default */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 20px 0;
+  }
+
+  /* Show the links when 'active' class is added */
+  nav.active ul {
+    display: flex;
+  }
+
+  nav a {
+    padding: 12px 20px;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+
+    /* reveal animations small */
+    @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+
+  <header>
+    
+    
+    <!-- Navigation Menu -->
+    <div class="nav">
+       <div class="brand">
+         <div class="logo">B</div> 
+         <div>
+           <div style="font-weight:800">Beshoy</div> 
+           <div style="font-size:12px;color:var(--muted)">Back-End • .NET Core MVC</div> 
+          </div>
+         </div>
+    <nav>
+      <ul id="navLinks">
+        <li><a href="#cover">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+        
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <i class="fa-solid fa-bars" style="font-size:24px;"></i>
+      </div>
+    </nav>
+    </div>
+  </header>
+  <main class="container">
+
+    <!-- COVER -->
+    <article id="cover" class="cover">
+      <figure class="photo" aria-hidden="false">
+        <img src="assets/img/me.jpg" alt="Beshoy photo" onerror="this.style.display='none'">
+      </figure>
+
+      <div class="hero">
+        <h1>I'm <span>Beshoy</span></h1>
+        <div class="headline">Back-End Developer — .NET Core MVC • APIs • SQL</div>
+        <div class="meta">
+          <div class="pill">3rd year @ MET Academy</div>
+          <div class="pill">DEPI — Digital Egypt Pioneers Initiative</div>
+          <div class="pill">Full Stack Enthusiast</div>
+        </div>
+        <p class="muted" style="margin-top:14px;max-width:640px">
+          I build robust and maintainable back-end systems using .NET Core MVC. I like designing APIs, optimizing
+          databases, and writing clean, testable code. Currently focused on building client & booking management
+          systems and improving software architecture skills.
+        </p>
+      </div>
+    </article>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-title"><h2>About</h2></div>
+      <div class="about-grid">
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">Who I am</h3>
+          <p class="muted">I am a Back-End Developer and a 3rd-year student at MET Academy. I enjoy building scalable
+            web applications, designing RESTful APIs, and working with relational databases. I prefer clean code and
+            practical solutions that solve real-world problems.</p>
+
+          <div style="margin-top:12px">
+            <strong style="color:#fff">Contact</strong>
+            <div style="margin-top:8px" class="muted">Email: <a href="mailto:mrbeshoy.ashraf50@gmail.com">mrbeshoy.ashraf50@gmail.com</a></div>
+            <div class="muted">Location: Kafr Saqr</div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin:0 0 8px 0">Quick Facts</h4>
+          <ul style="color:var(--muted);padding-left:18px;margin-top:8px">
+            <li>Language: Arabic & English</li>
+            <li>Role: Back-End Developer (.NET Core MVC)</li>
+            <li>Availability: Open to freelance & entry roles</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-title"><h2>Education</h2></div>
+      <div class="timeline">
+        <div class="edu">
+          <strong>MET Academy — 3rd Year</strong>
+          <div class="muted">Computer Science / Web Development coursework</div>
+        </div>
+        <div class="edu">
+          <strong>DEPI — Digital Egypt Pioneers Initiative</strong>
+          <div class="muted">Back-End development training (focused on .NET Core)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-title"><h2>Skills</h2></div>
+
+      <div class="skills">
+        <div class="skill">
+          <div class="label"><span>.NET Core MVC</span><span>90%</span></div>
+          <div class="bar"><i data-width="90%"></i></div>
+        </div>
+        <div class="skill">
+          <div class="label"><span>C#</span><span>88%</span></div>
+          <div class="bar"><i data-width="88%"></i></div>
+        </div>
+        <div class="skill">
+          <div class="label"><span>SQL / Databases</span><span>82%</span></div>
+          <div class="bar"><i data-width="82%"></i></div>
+        </div>
+        <div class="skill">
+          <div class="label"><span>HTML / CSS / JS</span><span>85%</span></div>
+          <div class="bar"><i data-width="85%"></i></div>
+        </div>
+        <div class="skill">
+          <div class="label"><span>API Design</span><span>80%</span></div>
+          <div class="bar"><i data-width="80%"></i></div>
+        </div>
+        <div class="skill">
+          <div class="label"><span>Git</span><span>78%</span></div>
+          <div class="bar"><i data-width="78%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-title"><h2>Projects</h2></div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project">
+          <h3>Client Management System</h3>
+          <div style="color:var(--muted);font-size:14px"><strong>For:</strong> Local Business • <strong>Year:</strong> 2024</div>
+          <p class="muted">A system to manage client check-in/check-out, calculate cost by duration, generate daily/monthly revenue reports, and allow admin to search/edit pricing rules.</p>
+          <div class="tools">
+            <div class="tool">.NET Framework</div><div class="tool">SQL Server</div><div class="tool">C#</div><div class="tool">windows form app</div>
+          </div>
+          <img src="assets/img/workspace.png" alt="Client Management screenshot" onerror="this.style.display='none'">
+          <!-- GitHub link left empty by default; replace data-link with your repo to show -->
+          <div class="links">
+            <a class="btn" href="https://github.com/Beshoy-05/ClientManagement_Last_edit" data-link="https://github.com/Beshoy-05/ClientManagement_Last_edit">GitHub</a>
+            <a class="btn" href="#" onclick="previewImage(event,'assets/img/workspace.png')">Preview</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project">
+          <h3>ToDo List Website</h3>
+          <div style="color:var(--muted);font-size:14px"><strong>For:</strong> Personal • <strong>Year:</strong> 2024</div>
+          <p class="muted">A responsive ToDo web app with CRUD operations, user authentication, and persistent storage with MySQL & PHP backend.</p>
+          <div class="tools">
+            <div class="tool">PHP</div><div class="tool">MySQL</div><div class="tool">Bootstrap</div>
+          </div>
+          <img src="assets/img/todo.png" alt="ToDo screenshot" onerror="this.style.display='none'">
+          <div class="links">
+            <a class="btn" href="https://github.com/Beshoy-05/ToDo-List" data-link="https://github.com/Beshoy-05/ToDo-List">GitHub</a>
+            <a class="btn" href="https://beshoy.wuaze.com" onclick="previewImage(event,'assets/img/todo.png')">Preview</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <!-- <article class="project">
+          <h3>Portfolio Website</h3>
+          <div style="color:var(--muted);font-size:14px"><strong>For:</strong> Personal • <strong>Year:</strong> 2025</div>
+          <p class="muted">This single-page, responsive portfolio with smooth scroll animations and modern UI (the current page) — built for showcasing projects and skills.</p>
+          <div class="tools">
+            <div class="tool">HTML</div><div class="tool">CSS</div><div class="tool">Vanilla JS</div>
+          </div>
+          <img src="project-portfolio-screenshot.jpg" alt="Portfolio screenshot" onerror="this.style.display='none'">
+          <div class="links">
+            <a class="btn" href="#" data-link="">GitHub</a>
+            <a class="btn" href="#" onclick="previewImage(event,'project-portfolio-screenshot.jpg')">Preview</a>
+          </div>
+        </article> -->
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="section-title"><h2>Achievements</h2></div>
+      <div class="badges">
+        <div class="badge">Completed DEPI Back-End Track</div>
+        <div class="badge">Built 5+ client & personal projects</div>
+        <div class="badge">Certificate in SQL Database Management</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title"><h2>Contact</h2></div>
+      <div class="card">
+        <p class="muted">If you'd like to work together or have a question, email me at <a href="mailto:mrbeshoy.ashraf50@gmail.com">mrbeshoy.ashraf50@gmail.com</a>.</p>
+      </div>
+
+        <!-- روابط السوشيال -->
+        <div style="margin-top:16px; display:flex; gap:20px; font-weight:600; color: var(--accent);">
+
+            <a href="https://www.facebook.com/beshoy.ashraf.77985?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; gap:8px; color: var(--accent); text-decoration:none;">
+              <i class="fab fa-facebook-f" style="font-size:18px;"></i> Facebook
+            </a>
+          
+            <a href="https://www.linkedin.com/in/beshoy-ashraf-261696314 " target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; gap:8px; color: var(--accent); text-decoration:none;">
+              <i class="fab fa-linkedin-in" style="font-size:18px;"></i> LinkedIn
+            </a>
+          
+            <a href="https://github.com/Beshoy-05" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; gap:8px; color: var(--accent); text-decoration:none;">
+              <i class="fab fa-github" style="font-size:18px;"></i> GitHub
+            </a>
+          
+            <a href="https://wa.me/+0201229623119" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; gap:8px; color: var(--accent); text-decoration:none;">
+              <i class="fab fa-whatsapp" style="font-size:18px;"></i> WhatsApp
+            </a>
+          
+          </div>
+          
+    </section>
+
+  </main>
+
+   
+  <!-- Image preview modal -->
+  <div id="previewModal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.7);align-items:center;justify-content:center">
+    <img id="previewImg" src="" alt="preview" style="max-width:90%;max-height:85%;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,0.6)">
+  </div>
+
+  <script>
+    // reveal sections on scroll
+    const sections = document.querySelectorAll('section, article.cover');
+    const reveal = () => {
+      const trigger = window.innerHeight * 0.85;
+      sections.forEach(s => {
+        const top = s.getBoundingClientRect().top;
+        if (top < trigger) s.classList.add('show');
+      });
+    };
+    window.addEventListener('scroll', reveal);
+    window.addEventListener('load', () => {
+      reveal();
+      // animate skill bars
+      document.querySelectorAll('.bar > i').forEach(el => {
+        const w = el.getAttribute('data-width') || '0%';
+        setTimeout(()=> el.style.width = w, 400);
+      });
+      // hide github buttons without link
+      document.querySelectorAll('a[data-link]').forEach(a=>{
+        if(!a.dataset.link || a.dataset.link.trim() === '') a.style.display='none';
+        else a.href = a.dataset.link;
+      });
+    });
+
+   // Toggle the visibility of the navigation menu when clicking on the hamburger icon
+   document.getElementById('hamburger').addEventListener('click', function () {
+    const nav = document.querySelector('nav');
+    nav.classList.toggle('active');
+  });
+
+  // Close menu when clicking outside of it
+  window.addEventListener('click', function (e) {
+    const nav = document.querySelector('nav');
+    const hamburger = document.getElementById('hamburger');
+    if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+      nav.classList.remove('active');
+    }
+  });
+
+  // Smooth scrolling offset fix for fixed header
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', function (ev) {
+      const href = a.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        ev.preventDefault();
+        const el = document.querySelector(href);
+        if (!el) return;
+        const y = el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  });
+
+
+    // preview image modal
+    function previewImage(e, src){
+      e.preventDefault();
+      const modal = document.getElementById('previewModal');
+      const img = document.getElementById('previewImg');
+      img.src = src;
+      modal.style.display = 'flex';
+      modal.onclick = () => { modal.style.display='none'; img.src=''; };
+    }
+
+    // smooth nav scroll offset fix for fixed header
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click',(ev)=>{
+        const href = a.getAttribute('href');
+        if(href && href.startsWith('#')){
+          ev.preventDefault();
+          const el = document.querySelector(href);
+          if(!el) return;
+          const y = el.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({top:y,behavior:'smooth'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
